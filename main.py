@@ -49,6 +49,12 @@ def validate(entry):
         raise ValueError("entry must roast AI agents")
     if "cron job" not in entry:
         raise ValueError("entry must land its punch")
+    # The setup must name the permission-prompt gag, and the turn must
+    # hinge on the em-dash separator between setup and punch.
+    if "permission" not in entry:
+        raise ValueError("entry must include the permission setup")
+    if "\u2014" not in entry:
+        raise ValueError("entry must separate setup and punch with an em-dash")
     return entry
 
 
